@@ -1,18 +1,17 @@
 module.exports = {
   root: true,
-  env: { browser: true, es2020: true },
   extends: [
+    'next',
+    'next/core-web-vitals',
     'eslint:recommended',
     'plugin:@typescript-eslint/recommended',
-    'plugin:react-hooks/recommended',
   ],
-  ignorePatterns: ['dist', '.eslintrc.cjs'],
   parser: '@typescript-eslint/parser',
-  plugins: ['react-refresh'],
+  ignorePatterns: ['.next', 'dist', '.eslintrc.cjs'],
   rules: {
-    'react-refresh/only-export-components': [
+    '@typescript-eslint/no-unused-vars': [
       'warn',
-      { allowConstantExport: true },
+      { argsIgnorePattern: '^_' },
     ],
   },
 }
